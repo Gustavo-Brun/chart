@@ -4,6 +4,80 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Atividade: Chart.js - Gustavo Brun 1ADSB</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
-  <body></body>
+  <body style="height: 100vh; margin: 0; padding: 0">
+    <div
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+      "
+    >
+      <div>
+        <canvas id="myChartLine"></canvas>
+      </div>
+      <div>
+        <canvas id="myChartBar"></canvas>
+      </div>
+    </div>
+  </body>
+
+  <script>
+    const ctxLine = document.getElementById("myChartLine");
+
+    new Chart(ctxLine, {
+      type: "line",
+      data: {
+        labels: ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+        datasets: [
+          {
+            label: "Temperatura",
+            data: [30, 29, 28, 25, 22, 23],
+            fill: false,
+            borderColor: "rgb(255, 0, 0)",
+            tension: 0.1,
+          },
+          {
+            label: "Umidade",
+            data: [80, 82, 80, 85, 80, 83],
+            fill: false,
+            borderColor: "rgb(0, 0, 255)",
+            tension: 0.1,
+          },
+        ],
+      },
+    });
+
+    const ctxBar = document.getElementById("myChartBar");
+
+    new Chart(ctxBar, {
+      type: "bar",
+      data: {
+        labels: ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+        datasets: [
+          {
+            label: "Temperatura Média",
+            data: [22, 24, 27, 23, 20, 18],
+            backgroundColor: "rgb(255, 0, 0)",
+            borderWidth: 1,
+          },
+          {
+            label: "Umidade Média",
+            data: [90, 89, 93, 87, 88, 82],
+            backgroundColor: "rgb(0, 0, 255)",
+            borderWidth: 1,
+          },
+        ],
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+          },
+        },
+      },
+    });
+  </script>
 </html>

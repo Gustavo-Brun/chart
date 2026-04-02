@@ -1,0 +1,12 @@
+{
+  "name": "1adsb_atividade_chart.js",
+  "description": "❤ Backend Fintech ❤",
+  "author": {
+    "name": "Gustavo Brun"
+  },
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "dependencies": {
+    "chart.js": "^4.5.1"
+  }
+}
